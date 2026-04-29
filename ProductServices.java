@@ -66,4 +66,20 @@ public class ProductServices {
         }
         return lprod;
     }
+    public List<Product> deleteByType(String type)
+    {
+        List<Product> remainingproducts = new ArrayList<>();
+        List<Product> deleted = new ArrayList<>();
+        for(Product p : products)
+        {
+            if(p.getType().equalsIgnoreCase(type))
+            {
+                deleted.add(p);
+            }
+            else{
+                remainingproducts.add(p);
+            }
+        }
+        return remainingproducts;
+    }
 }
