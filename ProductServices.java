@@ -80,6 +80,7 @@ public class ProductServices {
                 remainingproducts.add(p);
             }
         }
-        return remainingproducts;
+      products = remainingproducts;
+      return products;
     }
 }

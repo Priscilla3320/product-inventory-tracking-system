@@ -29,12 +29,13 @@ public static void main(String[] args) {
 
     while(running)
     {
-        System.out.println("1. View Products");
-        System.out.println("2. Search ");
-        System.out.println("3. Filter by place");
-        System.out.println("4. Least available Product");
-        System.out.println("5. Delete");
-        System.out.println("6. Exit");
+        System.out.println("1. Add Product");
+        System.out.println("2. View all Products");
+        System.out.println("3. Search product");
+        System.out.println("4. Filter products");
+        System.out.println("5. Low available Products");
+        System.out.println("6. Delete ");
+        System.out.println("7. Exit");
 
         Scanner sc = new Scanner(System.in);
         int choice = sc.nextInt();
@@ -42,8 +43,32 @@ public static void main(String[] args) {
 
         switch(choice)
         {
-
+                    
             case 1:
+                System.out.println("Enter product name:");
+                String name = sc.nextLine();
+
+                System.out.println("Enter product type:");
+                String type = sc.nextLine();
+
+                System.out.println("Enter product place:");
+                String place = sc.nextLine();
+
+                System.out.println("Enter product count:");
+                 int count = sc.nextInt();
+                sc.nextLine();
+
+            
+                  Product newProduct = new Product(name, type, place, count);
+
+  
+              service.addProduct(newProduct);
+
+              System.out.println("Product added successfully!");
+             System.out.println("_____________________________________________________________________________________________");
+                  break;
+
+            case 2:
                  //Getting all stored products.
                  // Returned as a list.
 
@@ -59,7 +84,7 @@ public static void main(String[] args) {
                 System.out.println("_____________________________________________________________________________________________");
                 break;
             
-            case 2:
+            case 3:
                 System.out.println("Enter the product name to search: ");
                 String productname = sc.nextLine();
 
@@ -81,8 +106,8 @@ public static void main(String[] args) {
                 System.out.println("_____________________________________________________________________________________________");
                 break;
                  
-            case 3:
-                System.out.println("Enter the place to find what are all the products present in it: ");
+            case 4:
+                System.out.println("Enter place to view available products: ");
         
                 //User enters place name
 
@@ -109,10 +134,10 @@ public static void main(String[] args) {
                 System.out.println("_____________________________________________________________________________________________");
             break;
         
-            case 4:
+            case 5:
                  //Asking user if they want low stock products
         
-                 System.out.println("Do you want to view a least available product then print 'yes' : ");
+                 System.out.println("Display low stock products? (yes/no) : ");
                  String Suggestion = sc.nextLine();
                  if(Suggestion.equalsIgnoreCase("yes"))
                  {
@@ -131,15 +156,9 @@ public static void main(String[] args) {
                 System.out.println("_____________________________________________________________________________________________");
                 break;
             
-            case 5:
+            case 6:
 
-                 //Get user product name to delete product.
-                 System.out.println("Do you want to delete any product? ");
-                 String deleteproduct = sc.nextLine();
-
-                if(deleteproduct.equalsIgnoreCase("yes"))
-                {
-                   System.out.println("Enter the product's type to delete :");
+                   System.out.println("Enter product type to delete :");
                    String typename = sc.nextLine();
             
                    List<Product> del = service.deleteByType(typename);
@@ -150,7 +169,7 @@ public static void main(String[] args) {
                    else 
                    {
                       System.out.println("The product is deleted successfully.");
-                      System.out.println("remaining products are,");
+                      System.out.println("The Updated product lists are,");
                       for (Product p3 : del) 
                       {
                      
@@ -160,16 +179,17 @@ public static void main(String[] args) {
                    }
             
 
-                }
+                
 
                  System.out.println("_____________________________________________________________________________________________");
                  break;
             
 
-            case 6:
+            case 7:
                 running = false;
                 System.out.println("Exiting.....");
                 break;
+    
             
             default: 
                 System.out.println("Invalid choice");
